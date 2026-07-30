@@ -553,7 +553,9 @@ function sectionMatches($section, query) {
 function moveUngroupedSectionsToEnd() {
     const $body = $('.tv-advanced-body');
     if (!$body.length) return;
-    const $orphans = ungroupedSections($body);
+    const $orphans = $body.find('.tv-adv-section').filter(function () {
+        return $(this).closest('.tv-adv-group').length === 0;
+    });
     if ($orphans.length) $body.append($orphans);
 }
 
